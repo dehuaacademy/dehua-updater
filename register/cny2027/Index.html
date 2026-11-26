@@ -39,6 +39,7 @@
   .upload { margin-top:8px; display:block; border:2px dashed #C9CCD6; border-radius:10px; padding:18px; text-align:center; cursor:pointer; color:var(--muted); font-size:14px; }
   .upload img { max-width:100%; max-height:220px; border-radius:6px; display:block; margin:0 auto 8px; }
   .upload input { display:none; }
+  .btn-link { width:auto; background:none; color:var(--err); font-size:14px; font-weight:400; padding:8px 0 0; }
   .example { font-size:13px; color:var(--muted); background:#F4F5F9; border-radius:6px; padding:8px 10px; margin-top:8px; }
   .hidden { display:none !important; }
   .error { color:var(--err); font-size:13px; margin-top:6px; }
@@ -118,8 +119,9 @@
       <label class="q">Passport Photo Page｜護照資料頁照片 <span class="req">*</span></label>
       <label class="upload" id="uploadBox">
         <span id="uploadText">📷 Tap to take a photo or choose an image<br>點此拍照或選擇照片</span>
-        <input type="file" id="photo" accept="image/*">
+        <input type="file" id="photo" accept="image/*" multiple>
       </label>
+      <button type="button" id="removePhoto" class="btn-link hidden">✕ Remove photo｜移除照片</button>
       <p class="hint">Make sure your name and passport number are clear.｜請確認姓名與護照號碼清楚可讀。只用於保險與身分核對。</p>
     </div>
     <div class="field">
@@ -310,19 +312,27 @@
 
   // ---- photo: compress on device before upload ----
   $('photo').addEventListener('change', function (e) {
-    var file = e.target.files[0];
+    var file = e.target.files[0], many = e.target.files.length > 1;
+    if (!file) return;  // picker cancelled: keep the current photo
     photoData = null;
-    if (!file) return;
     $('uploadText').textContent = 'Processing…｜處理中…';
     compress(file).then(function (res) {
       photoData = res;
       var box = $('uploadBox'), img = box.querySelector('img') || document.createElement('img');
       img.src = 'data:' + res.mimeType + ';base64,' + res.data;
       box.insertBefore(img, box.firstChild);
-      $('uploadText').innerHTML = '✔ Photo ready — tap to change｜已選擇，點此可更換';
+      $('uploadText').innerHTML = (many ? '⚠️ Only the first photo is used｜只會使用第一張<br>' : '') + '✔ Photo ready — tap the photo to change｜點照片可更換';
+      $('removePhoto').classList.remove('hidden');
     }).catch(function () {
       $('uploadText').innerHTML = '⚠️ Could not read this image. Please try another photo.<br>無法讀取此照片，請換一張。';
     });
+  });
+  $('removePhoto').addEventListener('click', function () {
+    $('photo').value = ''; photoData = null;
+    var img = $('uploadBox').querySelector('img'); if (img) img.remove();
+    $('uploadText').innerHTML = '📷 Tap to take a photo or choose an image<br>點此拍照或選擇照片';
+    $('removePhoto').classList.add('hidden');
+    refresh();
   });
   function compress(file) {
     return new Promise(function (resolve, reject) {
@@ -442,6 +452,7 @@
     var img = $('uploadBox').querySelector('img'); if (img) img.remove();
     $('uploadText').innerHTML = '📷 Tap to take a photo or choose an image<br>點此拍照或選擇照片';
     $('consent').checked = false;
+    $('removePhoto').classList.add('hidden');
     $('familyBanner').textContent = 'Registering a family member of ' + group.by + '. Flights, nationality, contact and inviter are kept — please check.｜正在為 ' + group.by + ' 的家人報名，已保留航班、國籍、聯絡方式與邀請人，請確認。';
     $('familyBanner').classList.remove('hidden');
     $('doneView').classList.add('hidden');

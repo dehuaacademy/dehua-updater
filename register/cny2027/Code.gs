@@ -5,7 +5,7 @@
  *   Execute as: Me   |   Who has access: Anyone
  */
 
-const VERSION = '1.1.0';  // 每次更新遞增；更新器用 ?action=ping 確認新版已上線
+const VERSION = '1.2.0';  // 每次更新遞增；更新器用 ?action=ping 確認新版已上線
 
 const CONFIG = {
   SHEET_ID: '1lIvi7OXpcA1q8ye-3cYknKC28EDlVw5VSDn-XSS5YtE',   // 2027 CNY Registration
