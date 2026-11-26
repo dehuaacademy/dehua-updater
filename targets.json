@@ -1,7 +1,7 @@
 {
   "_comment": "德化更新器的清單：每一筆是一個由更新器負責部署的 Apps Script。新增網頁＝加一筆。files 沒寫 name 時，代表取代專案裡唯一的那個同類型檔案。",
   "attendance": {
-    "label": "德化廟務後台（打卡）",
+    "label": "德化廟務後台",
     "scriptId": "1xFd8KRidv6tMmIQdZ4t5pVlGrLBtLEnPnFUJWoB1nlkDlO6c79X5GJXL",
     "deploymentId": "AKfycby8HebCpG-vkz4_Gg6Lb0mfeAdu_dNPyLTGxxbLVMhLtMZyiysfUqaTbkVVng9t_OkW",
     "repo": "dehuaacademy/dehua-temple-management",

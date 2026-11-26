@@ -34,7 +34,7 @@
 ## 目前管理的程式
 | target | 說明 | 程式碼位置 |
 |---|---|---|
-| `attendance` | 德化廟務後台（打卡） | `dehuaacademy/dehua-temple-management` → `backend/Code.gs` |
+| `attendance` | 德化廟務後台 | `dehuaacademy/dehua-temple-management` → `backend/Code.gs` |
 | `cny2027` | 2027 新春台灣法會之旅 報名頁 | 本 repo → `register/cny2027/` |
 
 ## 手動備援（不靠更新器）
