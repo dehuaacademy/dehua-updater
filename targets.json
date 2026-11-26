@@ -1,0 +1,24 @@
+{
+  "_comment": "德化更新器的清單：每一筆是一個由更新器負責部署的 Apps Script。新增網頁＝加一筆。files 沒寫 name 時，代表取代專案裡唯一的那個同類型檔案。",
+  "attendance": {
+    "label": "德化廟務後台（打卡）",
+    "scriptId": "1xFd8KRidv6tMmIQdZ4t5pVlGrLBtLEnPnFUJWoB1nlkDlO6c79X5GJXL",
+    "deploymentId": "AKfycby8HebCpG-vkz4_Gg6Lb0mfeAdu_dNPyLTGxxbLVMhLtMZyiysfUqaTbkVVng9t_OkW",
+    "repo": "dehuaacademy/dehua-temple-management",
+    "versionFrom": "backend/Code.gs",
+    "files": [
+      { "path": "backend/Code.gs", "type": "SERVER_JS" }
+    ]
+  },
+  "cny2027": {
+    "label": "2027 新春台灣法會之旅 報名頁",
+    "scriptId": "18ZijqemAQ-SST7uoYSwZxuA7khsQ5YTzqKWwa0ms36akAcNj746uvMhA",
+    "deploymentId": "AKfycbw0Y_ylRhY9kqoE5FrzlqFpOF9ErZwasS0iSfljOqyvYt-O4B7dXzoDOXo0XpKm3rPeUg",
+    "repo": "dehuaacademy/dehua-updater",
+    "versionFrom": "register/cny2027/Code.gs",
+    "files": [
+      { "path": "register/cny2027/Code.gs", "name": "Code", "type": "SERVER_JS" },
+      { "path": "register/cny2027/Index.html", "name": "Index", "type": "HTML" }
+    ]
+  }
+}

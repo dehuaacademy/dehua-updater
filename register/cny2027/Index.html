@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root { --navy:#1C264D; --gold:#F7CC71; --gray:#E6E6E6; --white:#FFFFFF; --text:#2B3350; --muted:#6B7185; --err:#B3261E; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Noto Sans TC", Inter, "Helvetica Neue", Arial, sans-serif; color:var(--text); background:var(--gray); font-size:16px; line-height:1.5; }
+  header { background:var(--navy); color:var(--white); padding:28px 20px 24px; text-align:center; }
+  header img { width:180px; height:auto; display:block; margin:0 auto 20px; }
+  header h1 { font-size:22px; margin:0 0 4px; font-weight:700; }
+  header .zh { font-size:16px; opacity:.9; margin:0; }
+  header .meta { display:inline-block; margin-top:14px; padding:6px 14px; border:1px solid var(--gold); color:var(--gold); border-radius:999px; font-size:13px; }
+  main { max-width:640px; margin:0 auto; padding:16px 14px 40px; }
+  .card { background:var(--white); border-radius:12px; padding:20px 18px; margin-bottom:14px; }
+  .card h2 { font-size:17px; margin:0 0 4px; color:var(--navy); padding-bottom:8px; border-bottom:2px solid var(--gold); }
+  .hint { font-size:13px; color:var(--muted); margin:6px 0 0; }
+  .field { margin-top:16px; }
+  label.q { display:block; font-weight:700; font-size:15px; color:var(--navy); }
+  label.q .req { color:var(--err); }
+  input[type=text], input[type=date], input[type=datetime-local], input[type=tel] {
+    width:100%; margin-top:6px; padding:11px 12px; font-size:16px; font-family:inherit; color:var(--text);
+    border:1px solid #C9CCD6; border-radius:8px; background:var(--white); }
+  input:focus { outline:2px solid var(--gold); border-color:var(--navy); }
+  .opts { margin-top:6px; display:grid; gap:8px; }
+  .opts.two { grid-template-columns:1fr 1fr; }
+  .opt { display:flex; align-items:center; gap:10px; padding:10px 12px; border:1px solid #C9CCD6; border-radius:8px; cursor:pointer; font-size:15px; }
+  .opt input { accent-color:var(--navy); width:18px; height:18px; margin:0; flex:none; }
+  .opt:has(input:checked) { border-color:var(--navy); background:#F4F5F9; }
+  .other-input { margin-top:8px; }
+  .badge { display:inline-block; margin-top:10px; padding:4px 12px; border-radius:999px; background:var(--navy); color:var(--gold); font-weight:700; font-size:14px; }
+  .preview { margin-top:14px; padding:12px 14px; background:#FFF8E6; border-left:4px solid var(--gold); border-radius:6px; }
+  .preview .label { font-size:13px; color:var(--muted); }
+  .preview .name { font-size:18px; font-weight:700; color:var(--navy); word-break:break-word; }
+  .upload { margin-top:8px; display:block; border:2px dashed #C9CCD6; border-radius:10px; padding:18px; text-align:center; cursor:pointer; color:var(--muted); font-size:14px; }
+  .upload img { max-width:100%; max-height:220px; border-radius:6px; display:block; margin:0 auto 8px; }
+  .upload input { display:none; }
+  .example { font-size:13px; color:var(--muted); background:#F4F5F9; border-radius:6px; padding:8px 10px; margin-top:8px; }
+  .hidden { display:none !important; }
+  .error { color:var(--err); font-size:13px; margin-top:6px; }
+  .banner { background:var(--navy); color:var(--white); border-radius:10px; padding:12px 16px; margin-bottom:14px; font-size:14px; }
+  button { font-family:inherit; font-size:17px; font-weight:700; border:0; border-radius:10px; padding:14px 18px; width:100%; cursor:pointer; }
+  .btn-primary { background:var(--gold); color:var(--navy); }
+  .btn-primary:disabled { opacity:.6; cursor:wait; }
+  .btn-secondary { background:var(--white); color:var(--navy); border:2px solid var(--navy); margin-top:10px; }
+  .done { text-align:center; }
+  .done .check { font-size:44px; }
+  footer { text-align:center; color:var(--muted); font-size:12px; padding:0 20px 30px; }
+</style>
+</head>
+<body>
+<header>
+  <img src="data:image/png;base64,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" alt="德化 Dehua Academy">
+  <h1>2027 CNY Taiwan Dharma Trip</h1>
+  <p class="zh">2027 新春台灣法會之旅・報名表</p>
+  <div class="meta">Registration closes Jan 10, 2027｜報名截止 2027/1/10</div>
+</header>
+
+<main>
+<!-- ================= FORM ================= -->
+<form id="form" novalidate>
+  <div id="familyBanner" class="banner hidden"></div>
+
+  <section class="card">
+    <h2>1. Name on Passport｜護照姓名</h2>
+    <p class="hint">Please type exactly as written on your passport.｜請完全依照護照上的寫法填寫。</p>
+    <div class="field">
+      <label class="q" for="surname">Surname｜姓 <span class="req">*</span></label>
+      <input type="text" id="surname" autocomplete="family-name" placeholder="e.g. DELA CRUZ">
+    </div>
+    <div class="field">
+      <label class="q" for="givenNames">Given Names｜名 <span class="req">*</span></label>
+      <input type="text" id="givenNames" autocomplete="given-name" placeholder="e.g. MARIA LUISA / RUFINO JR.">
+      <p class="hint">Include suffix such as JR. or III if shown on your passport.｜護照上若有 JR.、III 等字尾，請一併填寫。</p>
+    </div>
+    <div class="field">
+      <label class="q" for="middleName">Middle Name｜中間名</label>
+      <input type="text" id="middleName" placeholder="Leave blank if none｜沒有請留空">
+      <p class="hint">Filipinos: usually your mother's maiden surname.｜菲律賓籍：通常是母親的娘家姓。</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>2. Personal Info｜個人資料</h2>
+    <div class="field">
+      <label class="q">Sex｜性別 <span class="req">*</span></label>
+      <div class="opts two">
+        <label class="opt"><input type="radio" name="sex" value="Male">Male｜男</label>
+        <label class="opt"><input type="radio" name="sex" value="Female">Female｜女</label>
+      </div>
+    </div>
+    <div class="field">
+      <label class="q" for="dob">Date of Birth｜出生日期 <span class="req">*</span></label>
+      <input type="date" id="dob" min="1920-01-01">
+      <div id="categoryBadge" class="badge hidden"></div>
+    </div>
+    <div class="field">
+      <label class="q">Nationality｜國籍 <span class="req">*</span></label>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="nationality" value="Philippines｜菲律賓">Philippines｜菲律賓</label>
+        <label class="opt"><input type="radio" name="nationality" value="Thailand｜泰國">Thailand｜泰國</label>
+        <label class="opt"><input type="radio" name="nationality" value="United States｜美國">United States｜美國</label>
+        <label class="opt"><input type="radio" name="nationality" value="Australia｜澳洲">Australia｜澳洲</label>
+        <label class="opt"><input type="radio" name="nationality" value="Taiwan｜臺灣">Taiwan｜臺灣</label>
+        <label class="opt"><input type="radio" name="nationality" value="__other">Other｜其他</label>
+      </div>
+      <input type="text" id="nationalityOther" class="other-input hidden" placeholder="Please specify｜請填寫國籍">
+    </div>
+    <div class="field">
+      <label class="q" for="passportNo">Passport Number｜護照號碼 <span class="req">*</span></label>
+      <input type="text" id="passportNo" autocapitalize="characters" placeholder="e.g. P1234567A">
+    </div>
+    <div class="field">
+      <label class="q">Passport Photo Page｜護照資料頁照片 <span class="req">*</span></label>
+      <label class="upload" id="uploadBox">
+        <span id="uploadText">📷 Tap to take a photo or choose an image<br>點此拍照或選擇照片</span>
+        <input type="file" id="photo" accept="image/*">
+      </label>
+      <p class="hint">Make sure your name and passport number are clear.｜請確認姓名與護照號碼清楚可讀。只用於保險與身分核對。</p>
+    </div>
+    <div class="field">
+      <label class="q" for="contact">Contact (Mobile / WhatsApp / Messenger)｜聯絡方式 <span class="req">*</span></label>
+      <input type="tel" id="contact" placeholder="e.g. +63 917 123 4567">
+      <p class="hint">Please include country code.｜請附國碼。</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>3. This Trip｜此次行程</h2>
+    <div class="field">
+      <label class="q">Duty This Time｜此次任務 <span class="req">*</span></label>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="duty" value="3-Day Dharma Class (Feb 8–10)｜三天班班員">3-Day Dharma Class (Feb 8–10)｜三天班班員（2/8–2/10）</label>
+        <label class="opt"><input type="radio" name="duty" value="English Review Class (Feb 9–10)｜英文複習班">English Review Class (Feb 9–10)｜英文複習班（2/9–2/10）</label>
+        <label class="opt"><input type="radio" name="duty" value="Service Personnel｜辦事人員">Service Personnel｜辦事人員</label>
+      </div>
+    </div>
+    <div class="field">
+      <label class="q" for="invitedBy">Who invited you?｜受誰的邀請？ <span class="req">*</span></label>
+      <input type="text" id="invitedBy" placeholder="e.g. Lanie Garcia">
+    </div>
+    <div class="field">
+      <label class="q">Have you received the Blessing?｜請問你求過道了嗎？ <span class="req">*</span></label>
+      <p class="hint">Received the Blessing = you know the Three Treasures and have a Dao/Tao Identity Card.｜求過道＝已知道三寶並領過求道卡。</p>
+      <div class="opts two">
+        <label class="opt"><input type="radio" name="blessed" value="Yes">Yes｜是</label>
+        <label class="opt"><input type="radio" name="blessed" value="No">No｜否</label>
+      </div>
+    </div>
+  </section>
+
+  <section class="card hidden" id="blessingSection">
+    <h2>4. Name for Receiving the Blessing｜求道姓名</h2>
+    <p class="hint">Receiving the Blessing requires your <b>birth name</b> — as written on your birth certificate (e.g. PSA Birth Certificate).｜求道需使用<b>出生時的姓名</b>，以出生證明為準。</p>
+    <div class="field">
+      <label class="q">Is your passport name the same as your birth name?｜護照姓名與出生姓名相同嗎？ <span class="req">*</span></label>
+      <p class="hint">Married women and anyone who changed their name: please choose "No".｜已婚女性或曾改名者請選「否」。</p>
+      <div class="opts two">
+        <label class="opt"><input type="radio" name="birthSame" value="Yes">Yes｜相同</label>
+        <label class="opt"><input type="radio" name="birthSame" value="No">No｜不同</label>
+      </div>
+    </div>
+    <div id="birthFields" class="hidden">
+      <div class="field">
+        <label class="q" for="birthGiven">Given Name at Birth｜出生時的名字 <span class="req">*</span></label>
+        <input type="text" id="birthGiven" placeholder="e.g. MARIA">
+      </div>
+      <div class="field" id="motherField">
+        <label class="q" for="birthMotherSurname">Mother's Maiden Surname｜母親的娘家姓</label>
+        <input type="text" id="birthMotherSurname" placeholder="e.g. SANTOS">
+      </div>
+      <div class="field">
+        <label class="q" for="birthFatherSurname"><span id="fatherLabel">Father's Surname｜父親的姓</span> <span class="req">*</span></label>
+        <input type="text" id="birthFatherSurname" placeholder="e.g. REYES">
+      </div>
+      <div class="example">Example｜範例：Born <b>Maria Santos Reyes</b>, married to Mr. Cruz → passport "MARIA REYES CRUZ". Birth name: Given <b>MARIA</b>, Mother <b>SANTOS</b>, Father <b>REYES</b>.</div>
+    </div>
+    <div class="preview" id="blessingPreview">
+      <div class="label">Your name for the Blessing｜你的求道姓名：</div>
+      <div class="name" id="blessingName">—</div>
+      <div class="label">⚠️ Please check it matches your birth certificate.｜請確認與出生證明相同。</div>
+    </div>
+  </section>
+
+  <section class="card" id="flightSection">
+    <h2>5. Flights｜航班</h2>
+    <div class="field">
+      <label class="q" for="arrivalTime">Arrival in Taiwan (date & time)｜抵台日期與時間 <span class="req">*</span></label>
+      <input type="datetime-local" id="arrivalTime" min="2027-01-01T00:00" max="2027-03-31T23:59">
+    </div>
+    <div class="field">
+      <label class="q" for="arrivalFlight">Arrival Flight No.｜抵台航班號碼 <span class="req">*</span></label>
+      <input type="text" id="arrivalFlight" autocapitalize="characters" placeholder="e.g. Z2 124 / 5J 312 / BR262">
+    </div>
+    <div class="field">
+      <label class="q">Arrival Terminal｜抵台航廈 <span class="req">*</span></label>
+      <div class="opts two">
+        <label class="opt"><input type="radio" name="arrivalTerminal" value="T1">Terminal 1</label>
+        <label class="opt"><input type="radio" name="arrivalTerminal" value="T2">Terminal 2</label>
+      </div>
+    </div>
+    <div class="field">
+      <label class="q" for="departureTime">Departure from Taiwan (date & time)｜離台日期與時間 <span class="req">*</span></label>
+      <input type="datetime-local" id="departureTime" min="2027-01-01T00:00" max="2027-03-31T23:59">
+    </div>
+    <div class="field">
+      <label class="q" for="departureFlight">Departure Flight No.｜離台航班號碼 <span class="req">*</span></label>
+      <input type="text" id="departureFlight" autocapitalize="characters" placeholder="e.g. Z2 125 / 5J 313 / BR271">
+    </div>
+    <div class="field">
+      <label class="q">Departure Terminal｜離台航廈 <span class="req">*</span></label>
+      <div class="opts two">
+        <label class="opt"><input type="radio" name="departureTerminal" value="T1">Terminal 1</label>
+        <label class="opt"><input type="radio" name="departureTerminal" value="T2">Terminal 2</label>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Personal Data Consent｜個資同意</h2>
+    <p class="hint">Your information will be used only for registration, insurance, transportation and accommodation for this event.｜您的資料僅用於本次活動的報名、保險、交通及住宿安排。</p>
+    <label class="opt" style="margin-top:10px"><input type="checkbox" id="consent">I agree｜我同意 <span class="req" style="color:var(--err)">*</span></label>
+  </section>
+
+  <div id="formError" class="error hidden" style="margin:0 0 12px;font-size:14px"></div>
+  <button type="submit" class="btn-primary" id="submitBtn">Submit｜送出報名</button>
+</form>
+
+<!-- ================= DONE ================= -->
+<section class="card done hidden" id="doneView">
+  <div class="check">✅</div>
+  <h2 style="border:0">Registration received｜報名完成</h2>
+  <p id="doneName" style="font-size:18px;font-weight:700;color:var(--navy);margin:8px 0 0"></p>
+  <p id="doneCategory" class="hint"></p>
+  <p class="hint">Made a mistake? Just submit again — the latest one counts.｜填錯了？重新送出即可，以最新一筆為準。</p>
+  <button class="btn-primary" id="anotherBtn" style="margin-top:16px">Register another family member｜再幫一位家人報名</button>
+  <button class="btn-secondary" id="finishBtn">Done｜完成</button>
+</section>
+
+<section class="card done hidden" id="thanksView">
+  <div class="check">🙏</div>
+  <h2 style="border:0">Thank you! See you in Taiwan.｜感恩，台灣見！</h2>
+  <p class="hint">You may close this page.｜可以關閉此頁面了。</p>
+</section>
+</main>
+
+<footer>德化 Dehua Academy</footer>
+
+<script>
+(function () {
+  var AGE_REF = new Date('2027-02-07T00:00:00');
+  var CHILD = 16;
+  var $ = function (id) { return document.getElementById(id); };
+  var radio = function (name) { var el = document.querySelector('input[name="' + name + '"]:checked'); return el ? el.value : ''; };
+  var up = function (s) { return String(s || '').replace(/\s+/g, ' ').trim().toUpperCase(); };
+  var photoData = null;
+  var group = { id: '', by: '' };
+
+  function nationality() { var v = radio('nationality'); return v === '__other' ? $('nationalityOther').value.trim() : v; }
+  function isPH() { return radio('nationality') === 'Philippines｜菲律賓'; }
+  function isTW() { return radio('nationality') === 'Taiwan｜臺灣'; }
+
+  function ageOn(dob) {
+    if (!dob) return null;
+    var b = new Date(dob + 'T00:00:00'), a = AGE_REF.getFullYear() - b.getFullYear();
+    var m = AGE_REF.getMonth() - b.getMonth();
+    if (m < 0 || (m === 0 && AGE_REF.getDate() < b.getDate())) a--;
+    return a;
+  }
+  function category() {
+    var sex = radio('sex'), age = ageOn($('dob').value);
+    if (!sex || age === null || isNaN(age)) return '';
+    var child = age < CHILD;
+    if (sex === 'Male') return child ? '童 Boy (under 16)' : '乾 Male';
+    return child ? '女 Girl (under 16)' : '坤 Female';
+  }
+  function joinName(s, rest) { var r = rest.filter(Boolean).join(' '); return s ? (r ? s + ', ' + r : s) : r; }
+  function blessingName() {
+    if (radio('birthSame') === 'Yes') return joinName(up($('surname').value), [up($('givenNames').value), up($('middleName').value)]);
+    if (radio('birthSame') === 'No') return joinName(up($('birthFatherSurname').value), [up($('birthGiven').value), isPH() ? up($('birthMotherSurname').value) : '']);
+    return '';
+  }
+
+  function refresh() {
+    var c = category();
+    $('categoryBadge').textContent = c ? 'Category｜類別：' + c : '';
+    $('categoryBadge').classList.toggle('hidden', !c);
+    $('nationalityOther').classList.toggle('hidden', radio('nationality') !== '__other');
+    $('flightSection').classList.toggle('hidden', isTW());
+    $('blessingSection').classList.toggle('hidden', radio('blessed') !== 'No');
+    $('birthFields').classList.toggle('hidden', radio('birthSame') !== 'No');
+    $('motherField').classList.toggle('hidden', !isPH());
+    $('fatherLabel').textContent = isPH() ? "Father's Surname｜父親的姓" : 'Surname at Birth｜出生時的姓';
+    var bn = blessingName();
+    $('blessingName').textContent = bn || '—';
+    $('blessingPreview').classList.toggle('hidden', !radio('birthSame'));
+    var err = $('formError');
+    if (!err.classList.contains('hidden') && err.dataset.kind === 'missing') {
+      var miss = validate();
+      if (miss.length) err.innerHTML = 'Please complete｜請完成：<br>• ' + miss.join('<br>• ');
+      else err.classList.add('hidden');
+    }
+  }
+  document.getElementById('form').addEventListener('input', refresh);
+  document.getElementById('form').addEventListener('change', refresh);
+
+  // ---- photo: compress on device before upload ----
+  $('photo').addEventListener('change', function (e) {
+    var file = e.target.files[0];
+    photoData = null;
+    if (!file) return;
+    $('uploadText').textContent = 'Processing…｜處理中…';
+    compress(file).then(function (res) {
+      photoData = res;
+      var box = $('uploadBox'), img = box.querySelector('img') || document.createElement('img');
+      img.src = 'data:' + res.mimeType + ';base64,' + res.data;
+      box.insertBefore(img, box.firstChild);
+      $('uploadText').innerHTML = '✔ Photo ready — tap to change｜已選擇，點此可更換';
+    }).catch(function () {
+      $('uploadText').innerHTML = '⚠️ Could not read this image. Please try another photo.<br>無法讀取此照片，請換一張。';
+    });
+  });
+  function compress(file) {
+    return new Promise(function (resolve, reject) {
+      var url = URL.createObjectURL(file), img = new Image();
+      img.onload = function () {
+        var max = 1800, s = Math.min(1, max / Math.max(img.width, img.height));
+        var c = document.createElement('canvas');
+        c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(url);
+        resolve({ data: c.toDataURL('image/jpeg', 0.85).split(',')[1], mimeType: 'image/jpeg' });
+      };
+      img.onerror = function () {
+        URL.revokeObjectURL(url);
+        if (file.size > 8 * 1024 * 1024) return reject(new Error('too large'));
+        var r = new FileReader();
+        r.onload = function () { resolve({ data: String(r.result).split(',')[1], mimeType: file.type || 'image/jpeg' }); };
+        r.onerror = reject;
+        r.readAsDataURL(file);
+      };
+      img.src = url;
+    });
+  }
+
+  // ---- validation ----
+  function validate() {
+    var miss = [];
+    var need = function (ok, label) { if (!ok) miss.push(label); };
+    need($('surname').value.trim(), 'Surname 姓');
+    need($('givenNames').value.trim(), 'Given Names 名');
+    need(radio('sex'), 'Sex 性別');
+    need($('dob').value, 'Date of Birth 出生日期');
+    need(nationality(), 'Nationality 國籍');
+    need(/^[A-Za-z0-9]{6,12}$/.test($('passportNo').value.replace(/\s/g, '')), 'Passport Number 護照號碼');
+    need(photoData, 'Passport Photo 護照照片');
+    need($('contact').value.trim(), 'Contact 聯絡方式');
+    need(radio('duty'), 'Duty 此次任務');
+    need($('invitedBy').value.trim(), 'Who invited you 受誰邀請');
+    need(radio('blessed'), 'Blessing 是否求過道');
+    if (radio('blessed') === 'No') {
+      need(radio('birthSame'), 'Birth name same? 出生姓名是否相同');
+      if (radio('birthSame') === 'No') {
+        need($('birthGiven').value.trim(), 'Given Name at Birth 出生時的名字');
+        need($('birthFatherSurname').value.trim(), isPH() ? "Father's Surname 父親的姓" : 'Surname at Birth 出生時的姓');
+      }
+    }
+    if (!isTW()) {
+      need($('arrivalTime').value, 'Arrival time 抵台時間');
+      need($('arrivalFlight').value.trim(), 'Arrival flight 抵台航班');
+      need(radio('arrivalTerminal'), 'Arrival terminal 抵台航廈');
+      need($('departureTime').value, 'Departure time 離台時間');
+      need($('departureFlight').value.trim(), 'Departure flight 離台航班');
+      need(radio('departureTerminal'), 'Departure terminal 離台航廈');
+      if ($('arrivalTime').value && $('departureTime').value && $('departureTime').value <= $('arrivalTime').value)
+        miss.push('Departure must be after arrival 離台時間需晚於抵台時間');
+    }
+    var dob = $('dob').value;
+    if (dob && new Date(dob) > new Date()) miss.push('Date of Birth 出生日期');
+    need($('consent').checked, 'Consent 個資同意');
+    return miss;
+  }
+
+  // ---- submit ----
+  document.getElementById('form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var miss = validate(), err = $('formError');
+    if (miss.length) {
+      err.innerHTML = 'Please complete｜請完成：<br>• ' + miss.join('<br>• ');
+      err.dataset.kind = 'missing';
+      err.classList.remove('hidden');
+      return;
+    }
+    err.classList.add('hidden');
+    var name = up($('surname').value) + ', ' + up($('givenNames').value);
+    if (!group.id) { group.id = 'G' + Date.now().toString(36).toUpperCase(); group.by = name; }
+    var tw = isTW();
+    var payload = {
+      groupId: group.id, registeredBy: group.by,
+      surname: $('surname').value, givenNames: $('givenNames').value, middleName: $('middleName').value,
+      sex: radio('sex'), dob: $('dob').value, nationality: nationality(),
+      passportNo: $('passportNo').value, photo: photoData, contact: $('contact').value,
+      duty: radio('duty'), invitedBy: $('invitedBy').value, blessed: radio('blessed'),
+      birthSame: radio('birthSame'), birthGiven: $('birthGiven').value,
+      birthMotherSurname: isPH() ? $('birthMotherSurname').value : '', birthFatherSurname: $('birthFatherSurname').value,
+      arrivalTime: tw ? '' : $('arrivalTime').value, arrivalFlight: tw ? '' : $('arrivalFlight').value, arrivalTerminal: tw ? '' : radio('arrivalTerminal'),
+      departureTime: tw ? '' : $('departureTime').value, departureFlight: tw ? '' : $('departureFlight').value, departureTerminal: tw ? '' : radio('departureTerminal'),
+      consent: $('consent').checked
+    };
+    var btn = $('submitBtn');
+    btn.disabled = true; btn.textContent = 'Uploading… please wait｜上傳中，請稍候…';
+    var onOk = function (res) {
+      btn.disabled = false; btn.textContent = 'Submit｜送出報名';
+      $('form').classList.add('hidden');
+      $('doneName').textContent = res.name;
+      $('doneCategory').textContent = 'Category｜類別：' + category();
+      $('doneView').classList.remove('hidden');
+      window.scrollTo(0, 0);
+    };
+    var onFail = function (er) {
+      btn.disabled = false; btn.textContent = 'Submit｜送出報名';
+      err.dataset.kind = 'server';
+      err.innerHTML = '⚠️ Submission failed, please try again.｜送出失敗，請再試一次。<br><small>' + (er && er.message ? er.message : er) + '</small>';
+      err.classList.remove('hidden');
+    };
+    if (window.google && google.script && google.script.run) {
+      google.script.run.withSuccessHandler(onOk).withFailureHandler(onFail).submitRegistration(payload);
+    } else { // local preview
+      setTimeout(function () { onOk({ ok: true, name: name }); }, 600);
+    }
+  });
+
+  // ---- another family member: keep shared info, clear personal ----
+  $('anotherBtn').addEventListener('click', function () {
+    ['surname', 'givenNames', 'middleName', 'dob', 'passportNo', 'birthGiven', 'birthMotherSurname', 'birthFatherSurname'].forEach(function (id) { $(id).value = ''; });
+    ['sex', 'blessed', 'birthSame', 'duty'].forEach(function (n) { document.querySelectorAll('input[name="' + n + '"]').forEach(function (r) { r.checked = false; }); });
+    $('photo').value = ''; photoData = null;
+    var img = $('uploadBox').querySelector('img'); if (img) img.remove();
+    $('uploadText').innerHTML = '📷 Tap to take a photo or choose an image<br>點此拍照或選擇照片';
+    $('consent').checked = false;
+    $('familyBanner').textContent = 'Registering a family member of ' + group.by + '. Flights, nationality, contact and inviter are kept — please check.｜正在為 ' + group.by + ' 的家人報名，已保留航班、國籍、聯絡方式與邀請人，請確認。';
+    $('familyBanner').classList.remove('hidden');
+    $('doneView').classList.add('hidden');
+    $('form').classList.remove('hidden');
+    refresh();
+    window.scrollTo(0, 0);
+  });
+  $('finishBtn').addEventListener('click', function () {
+    $('doneView').classList.add('hidden');
+    $('thanksView').classList.remove('hidden');
+  });
+
+  refresh();
+})();
+</script>
+</body>
+</html>
